@@ -1,0 +1,123 @@
+/* Scoped Futuristic Motion Design System — strictly isolated to .creative-theme */
+
+.creative-theme {
+  --cm-bg: #F5F7FC;
+  --cm-bg-secondary: #E8EDF7;
+  --cm-surface: #FFFFFF;
+  --cm-surface-glass: rgba(255, 255, 255, 0.82);
+  --cm-text: #0F172A;
+  --cm-text-secondary: #475569;
+  --cm-accent-cyan: #0E7490;
+  --cm-accent-purple: #7C3AED;
+  --cm-highlight: #6D28D9;
+  --cm-border: #D8E0EE;
+  --cm-gradient-primary: linear-gradient(135deg, #0E7490 0%, #7C3AED 100%);
+  --cm-shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  --cm-shadow-glow: 0 0 28px rgba(14, 116, 144, 0.16);
+  --cm-focus-ring: #0E7490;
+  --cm-hover-bg: rgba(14, 116, 144, 0.08);
+
+  --cm-font-heading: "Space Grotesk", var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --cm-font-body: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --cm-font-telugu: "Noto Sans Telugu", "Nirmala UI", "Gautami", var(--font-sans), sans-serif;
+
+  background-color: var(--cm-bg);
+  color: var(--cm-text);
+  font-family: var(--cm-font-body);
+}
+
+.dark .creative-theme {
+  --cm-bg: #050B19;
+  --cm-bg-secondary: #0B1426;
+  --cm-surface: #101E35;
+  --cm-surface-glass: rgba(16, 30, 53, 0.78);
+  --cm-text: #F8FAFC;
+  --cm-text-secondary: #94A3B8;
+  --cm-accent-cyan: #22D3EE;
+  --cm-accent-purple: #A855F7;
+  --cm-highlight: #C4B5FD;
+  --cm-border: #24344D;
+  --cm-gradient-primary: linear-gradient(135deg, #22D3EE 0%, #A855F7 100%);
+  --cm-shadow-card: 0 12px 36px -10px rgba(2, 6, 23, 0.65);
+  --cm-shadow-glow: 0 0 36px rgba(34, 211, 238, 0.18);
+  --cm-focus-ring: #22D3EE;
+  --cm-hover-bg: rgba(34, 211, 238, 0.1);
+}
+
+.creative-theme[lang="te"] {
+  font-family: var(--cm-font-telugu);
+}
+
+.creative-theme h1,
+.creative-theme h2,
+.creative-theme h3,
+.creative-theme h4,
+.creative-theme .cm-heading {
+  font-family: var(--cm-font-heading);
+}
+
+.creative-theme[lang="te"] h1,
+.creative-theme[lang="te"] h2,
+.creative-theme[lang="te"] h3,
+.creative-theme[lang="te"] h4,
+.creative-theme[lang="te"] .cm-heading {
+  font-family: var(--cm-font-telugu);
+}
+
+@keyframes cm-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cm-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cm-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes cm-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.cm-wave-bar {
+  animation: cm-wave 1.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.cm-ring-cw {
+  animation: cm-spin-slow 12s linear infinite;
+}
+
+.cm-ring-ccw {
+  animation: cm-spin-reverse 9s linear infinite;
+}
+
+.cm-indeterminate-bar {
+  animation: cm-indeterminate 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-wave-bar,
+  .cm-ring-cw,
+  .cm-ring-ccw,
+  .cm-indeterminate-bar {
+    animation: none !important;
+  }
+}

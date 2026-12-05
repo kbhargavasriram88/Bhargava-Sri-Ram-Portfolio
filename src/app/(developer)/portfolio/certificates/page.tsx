@@ -13,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: `${title} | Bhargava Sri Ram`,
-    description: settings?.certificates?.description || "Verified licenses, credentials, and achievements demonstrating technical competency.",
+    description:
+      settings?.certificates?.description ||
+      "Verified licenses, credentials, and achievements demonstrating technical competency.",
   };
 }
 
@@ -25,9 +27,8 @@ export default async function CertificatesPage() {
 
   const settings = settingsRes.success ? settingsRes.data : null;
 
-  // If certificates are disabled by admin, redirect to homepage
   if (settings?.certificates?.enabled === false) {
-    redirect("/");
+    redirect("/portfolio");
   }
 
   return (

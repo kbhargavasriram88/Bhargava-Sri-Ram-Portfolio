@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bhargav Sri Ram — Dual Portfolio & Freelance Management Platform
 
-## Getting Started
+**Core Philosophy:** *Learn • Build • Innovate • Create*  
+**Identities:**
+- **Common Selection Hub:** `/`
+- **Developer Portfolio:** **Bhargav Tech 4.0** (`/portfolio`) — *Existing Production Site:* <https://bhargav-tech-solutions.netlify.app/>
+- **Video Editor Portfolio:** **Bhargav Sri Ram — Video Editor** (`/video-editor`)
+- **Unified Admin Panel:** **Bhargav Workspace** (`/admin`)
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 1. Technology Stack (Verified from `package.json`)
+- **Framework:** Next.js `16.2.9` (App Router, Server Actions, `src/proxy.ts`)
+- **Language:** TypeScript `^5`, React `19.2.4`
+- **Styling & UI:** Tailwind CSS `^4`, Framer Motion `^12.40.0`, Lucide React, shadcn/Radix UI
+- **Database:** MongoDB Atlas + Mongoose `^9.7.0` (`src/lib/mongodb.ts`)
+- **Authentication:** NextAuth `^4.24.14` (JWT strategy, `bcryptjs` `^3.0.3`, `src/lib/auth.ts`)
+- **Validation:** Zod `^4.4.3`
+- **Media Storage (Server-Signed):** Cloudinary (`next-cloudinary` `^6.17.5`)
+- **Email Delivery:** Resend (`^6.12.4`)
+- **Deployment Target:** Netlify (`netlify.toml`, `@netlify/plugin-nextjs` `^5.15.13`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Route Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Public Routes
+- `/` — Common Portfolio Selection Page
+- `/portfolio`, `/portfolio/request-website`, `/portfolio/certificates` (`/request-website`, `/certificates` aliases) — **Bhargav Tech 4.0** Developer Portfolio
+- `/video-editor`, `/video-editor/work`, `/video-editor/work/[slug]`, `/video-editor/services`, `/video-editor/pricing`, `/video-editor/thumbnails`, `/video-editor/graphics` — **Bhargav Sri Ram — Video Editor** (English & Telugu, Light & Dark themes)
+- `/video-editor/request-editing` — Bilingual Multi-Step Video Editing Request Form
+- `/robots.txt`, `/sitemap.xml` — SEO directives (excludes private routes)
 
-## Learn More
+### Creative Client Portal (`/video-editor/client-portal/*`)
+- Public auth views: `/login`, `/setup-account`, `/forgot-password`, `/reset-password`
+- Protected views (`creative_client` role + active `ServiceMembership` + `ProjectMembership`): `/dashboard`, `/projects`, `/projects/[id]`, `/files`, `/uploads`, `/messages`, `/notifications`, `/profile`, `/settings`, `/review`, `/review/[id]`, `/revisions`, `/downloads`
 
-To learn more about Next.js, take a look at the following resources:
+### Unified Admin Panel (`/admin/*`, `admin` role)
+- `/admin` — Unified Overview
+- `/admin/development` (+ `/admin/projects`, `/services`, `/skills`, `/experience`, `/certificates`, `/testimonials`, `/requests`, `/freelance`, `/messages`, `/settings`)
+- `/admin/creative` (+ `/requests`, `/clients`, `/projects`, `/content`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 3. Local Development Setup
 
-## Deploy on Vercel
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Configure environment:** Copy `.env.example` to `.env.local` and fill in `MONGODB_URI`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, and optional `RESEND_API_KEY`, `ADMIN_EMAIL`, `CLOUDINARY_*`.
+   See [docs/ENVIRONMENT_SETUP.md](./docs/ENVIRONMENT_SETUP.md).
+3. **Run development server:**
+   ```bash
+   npm run dev
+   ```
+4. **Initialize creative defaults (optional, idempotent):**
+   See [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) for `seed-creative.ts` `--dry-run` and execution commands.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 4. Verification & Build Commands
+- `npx next typegen` — Generate App Router route types
+- `npx tsc --noEmit` — TypeScript check
+- `npm run lint` / `npx eslint src --quiet` — ESLint check
+- `npm run build` (or `npx next build --webpack` on Windows if Turbopack hits junction issues) — Production build (requires network for `next/font/google`)
+- `npm run start` — Start production server
+
+---
+
+## 5. Additional Documentation
+- [docs/ENVIRONMENT_SETUP.md](./docs/ENVIRONMENT_SETUP.md) — Environment variables, Cloudinary & Resend setup
+- [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) — Netlify deployment, DB initialization, backup & rollback
+- [docs/ADMIN_GUIDE.md](./docs/ADMIN_GUIDE.md) — Bhargav Workspace administrator operating guide
+- [docs/CLIENT_PORTAL_GUIDE.md](./docs/CLIENT_PORTAL_GUIDE.md) — Creative Client Portal & Video Review guide
+- [docs/QA_REPORT.md](./docs/QA_REPORT.md) — Verification results, limitations & release classification
