@@ -1,1 +1,2 @@
-export { default, dynamic, generateMetadata } from "../portfolio/certificates/page";
+export const dynamic = "force-dynamic";
+export { default, generateMetadata } from "../portfolio/certificates/page";
