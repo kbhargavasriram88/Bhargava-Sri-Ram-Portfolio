@@ -75,6 +75,7 @@ export function LoaderInit() {
         window.dispatchEvent(new CustomEvent("trigger-quantum-intro"));
       }
 
+      document.body.style.overflow = "";
       el.style.opacity = "0";
       el.style.transform = "scale(1.04)";
       el.style.filter = "blur(8px)";
@@ -106,6 +107,8 @@ export function LoaderInit() {
     return () => {
       clearInterval(iv);
       clearTimeout(maxTimer);
+      el.removeEventListener("click", dismiss);
+      document.body.style.overflow = "";
     };
   }, []);
 
